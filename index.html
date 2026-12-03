@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==================== HEAD ==================== -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS Services | Lawn, Garden & Pressure Washing in Griffith, NSW</title>
+<meta name="description" content="KS Services: pressure washing, lawn mowing, hedge trimming, green waste removal and more in Griffith and surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- ==================== STYLE ==================== -->
+<style>
+:root{
+  --violet:#8a2be2;
+  --violet-dark:#5e20a5;
+  --ink:#1c1530;
+  --muted:#5f5a6e;
+  --soft:#f6f2fc;
+  --line:#e3dcf0;
+  --white:#fff;
+  --head:"Bricolage Grotesque","Arial Black",Arial,sans-serif;
+  --body:"Figtree",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);line-height:1.6;background:var(--white)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+section{padding:88px 0}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:100;background:rgba(20,16,34,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:24px;color:#fff}
+.brand img{height:48px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav ul a{text-decoration:none;font-weight:500;color:#e8e4f2;transition:color .2s}
+nav ul a:hover{color:#c9a4f5}
+.btn{display:inline-block;background:var(--violet);color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid var(--violet);transition:background .2s}
+.btn:hover{background:var(--violet-dark);border-color:var(--violet-dark)}
+.btn.ghost{background:transparent;color:var(--violet)}
+.btn.ghost:hover{background:var(--soft);color:var(--violet-dark)}
+nav ul a.btn{color:#fff;padding:9px 18px}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(42px,6vw,80px);line-height:1.02;letter-spacing:-.02em;margin-bottom:24px}
+.hero p{font-size:19px;color:var(--muted);max-width:30em;margin-bottom:32px}
+.hero .buttons{display:flex;gap:14px;flex-wrap:wrap}
+.hero-image{position:relative;height:540px;border-radius:14px;overflow:hidden}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:8px;padding:10px 16px;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(28,21,48,.18)}
+
+/* ---------- Section headings ---------- */
+.heading{text-align:center;margin-bottom:48px}
+.heading h2{font-family:var(--head);font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.01em}
+.heading p{color:var(--muted);margin-top:10px;font-size:18px}
+.highlight{color:var(--violet)}
+
+/* ---------- Our Services ---------- */
+.our-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.services-box{padding:28px 24px;border:1px solid var(--line);border-radius:12px;text-align:center;background:#fff;transition:transform .25s,box-shadow .25s}
+.services-box:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(138,43,226,.12)}
+.services-box .icon{font-size:38px;line-height:1.2}
+.services-box h3{font-family:var(--head);font-size:20px;margin:12px 0 6px}
+.services-box p{color:var(--muted)}
+
+/* ---------- Before & After ---------- */
+#before-after{background:var(--soft)}
+.compare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.compare figcaption{margin-top:14px;font-family:var(--head);font-weight:600;font-size:20px}
+.compare figcaption span{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted)}
+.slider{--pos:50%;position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#ddd;user-select:none;touch-action:pan-y}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slider .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.slider .tag{position:absolute;top:14px;padding:5px 12px;border-radius:5px;font-size:14px;font-weight:600;color:#fff;background:rgba(28,21,48,.78);pointer-events:none;z-index:2}
+.slider .tag.b{left:14px}
+.slider .tag.a{right:14px;background:var(--violet)}
+.slider .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;z-index:3;pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,.35)}
+.slider .bar::after{content:"\2194";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--violet);display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.slider:has(input:focus-visible){outline:3px solid var(--violet);outline-offset:3px}
+
+/* ---------- Our Work ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.work{position:relative;overflow:hidden;border-radius:12px;border:0;padding:0;cursor:zoom-in;background:#ddd;text-align:left}
+.work:nth-child(1){grid-column:span 2;grid-row:span 2}
+.work:nth-child(4){grid-column:span 2}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work:hover img{transform:scale(1.05)}
+.work .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(20,12,36,.82))}
+.work .cap strong{display:block;font-family:var(--head);font-size:19px}
+.work .cap span{font-size:14px;opacity:.9}
+
+/* ---------- Contact ---------- */
+.contact-info{max-width:640px;margin-inline:auto;background:var(--soft);padding:40px;border-radius:14px;border:1px solid var(--line)}
+.contact-info h3{font-family:var(--head);font-size:24px;margin-bottom:12px}
+.contact-info p{margin:12px 0}
+.contact-info a:not(.btn){color:var(--violet-dark);font-weight:600}
+.contact-info .btn{margin-top:18px}
+
+/* ---------- Footer ---------- */
+footer{background:#172033;color:#fff;text-align:center;padding:28px 16px;font-size:15px}
+footer p+p{opacity:.7;margin-top:4px}
+
+/* ---------- Image preview + back to top ---------- */
+.image-preview{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.9);justify-content:center;align-items:center;flex-direction:column;gap:12px}
+.image-preview.open{display:flex}
+.image-preview img{max-width:90%;max-height:80vh;object-fit:contain;border-radius:6px}
+.image-preview p{color:#fff}
+#closePreview{position:absolute;top:14px;right:24px;color:#fff;font-size:44px;line-height:1;background:none;border:0;cursor:pointer}
+#backToTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;border:0;background:var(--violet);color:#fff;font-size:24px;cursor:pointer;display:none;z-index:1000}
+#backToTop:hover{background:var(--violet-dark)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-image{height:380px;order:-1}
+  .compare-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .work:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .work:nth-child(4){grid-column:span 2}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  nav{flex-direction:column;gap:10px}
+  nav ul{gap:16px;flex-wrap:wrap;justify-content:center}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:240px}
+  .work:nth-child(n){grid-column:auto;grid-row:auto}
+  .work:nth-child(1){grid-row:span 2}
+  .contact-info{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+
+<!-- ==================== BODY ==================== -->
+<body>
+
+<!-- ---------- Header / Navigation ---------- -->
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#home">
+      <img src="images/logo.png" alt="" onerror="this.style.display='none'">
+      <span>KS Services</span>
+    </a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#our-services">Our Services</a></li>
+      <li><a href="#before-after">Before &amp; After</a></li>
+      <li><a href="#our-work">Our Work</a></li>
+      <li><a href="#contact" class="btn">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ---------- Hero ---------- -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Skilled Hands, Honest Work.</h1>
+      <p>Professional handyman services you can trust to keep your home safe, sound, and running smoothly across Griffith and surrounding areas.</p>
+      <div class="buttons">
+        <a href="#contact" class="btn">Get a Quote</a>
+        <a href="#before-after" class="btn ghost">See the Results</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/work-6.jpeg" alt="Freshly mowed striped lawn beside a brick home">
+      <div class="hero-badge">Griffith, NSW</div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Our Services ---------- -->
+<section id="our-services">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Our <span class="highlight">Services</span></h2>
+      <p>We Wash, Mow, Trim, and Haul - So You Don't Have To</p>
+    </div>
+    <div class="our-services">
+      <div class="services-box"><div class="icon">🚿</div><h3>Pressure washing</h3><p>Blasting away years of grime in minutes.</p></div>
+      <div class="services-box"><div class="icon">🌱</div><h3>Lawn mowing</h3><p>Crisp cuts and lush lawns, every single week.</p></div>
+      <div class="services-box"><div class="icon">✂️</div><h3>Hedge trimming and Tree removal</h3><p>Sharp lines that define your entire landscape.</p></div>
+      <div class="services-box"><div class="icon">🗑️🧽</div><h3>Bin Washing</h3><p>Eliminating odors, germs, and grime right at the curb.</p></div>
+      <div class="services-box"><div class="icon">🌿</div><h3>Green waste removal</h3><p>You prune it, we haul it - leaving nothing behind but a clean yard.</p></div>
+      <div class="services-box"><div class="icon">🧹</div><h3>Rubbish clean up &amp; tip runs</h3><p>We load it, haul it, and take it to the tip for you.</p></div>
+      <div class="services-box"><div class="icon">🏠</div><h3>Roof gutter cleaning</h3><p>Clean gutters, clean roofs, and worry-free rainy days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Before & After ---------- -->
+<section id="before-after">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Before &amp; <span class="highlight">After</span></h2>
+      <p>Drag the slider to see the difference.</p>
+    </div>
+    <div class="compare-grid">
+
+      <!-- Comparison 1: Image 1 (before) and Image 2 (after) -->
+      <figure class="compare">
+        <div class="slider">
+          <img class="after" src="images/after-1.jpg" alt="Backyard after clean-up: mowed lawn and clear paths">
+          <img class="before" src="images/before-1.jpg" alt="Backyard before: overgrown grass and weeds" style="object-position:center 65%">
+          <span class="tag b">Before</span><span class="tag a">After</span>
+          <div class="bar"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of the backyard clean-up">
+        </div>
+        <figcaption>Overgrown backyard clean-up<span>Mowing, weed removal and green waste haul.</span></figcaption>
+      </figure>
+
+      <!-- Comparison 2: Image 3 (before) and Image 4 (after) -->
+      <figure class="compare">
+        <div class="slider">
+          <img class="after" src="images/after-2.jpg" alt="Front lawn after mowing and edging">
+          <img class="before" src="images/before-2.jpg" alt="Front lawn before mowing">
+          <span class="tag b">Before</span><span class="tag a">After</span>
+          <div class="bar"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after of the front lawn">
+        </div>
+        <figcaption>Front lawn mow &amp; edge<span>A neat, even cut with clean edges along the kerb and garden beds.</span></figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Our Work ---------- -->
+<section id="our-work">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Our <span class="highlight">Work</span></h2>
+      <p>A look at the finish we aim for on every job. Tap an image to enlarge.</p>
+    </div>
+    <div class="gallery">
+      <button class="work" type="button" data-title="Garden beds &amp; hedge shaping">
+        <img src="images/work-5.jpeg" alt="Front garden with shaped hedges, colourful flower beds and a neat lawn" loading="lazy">
+        <div class="cap"><strong>Garden beds &amp; hedge shaping</strong><span>Tidy borders and a lawn to match</span></div>
+      </button>
+      <button class="work" type="button" data-title="Lawn mowing &amp; edging">
+        <img src="images/work-6.jpeg" alt="Striped lawn with crisp edging beside white pebble garden bed" loading="lazy">
+        <div class="cap"><strong>Lawn mowing &amp; edging</strong><span>Even stripes, sharp edges</span></div>
+      </button>
+      <button class="work" type="button" data-title="Hedge trimming">
+        <img src="images/work-7.jpeg" alt="Square-cut hedges and topiary around a paved garden" loading="lazy">
+        <div class="cap"><strong>Hedge trimming</strong><span>Straight lines and clean shapes</span></div>
+      </button>
+      <button class="work" type="button" data-title="Pressure washing">
+        <img src="images/work-8.png" alt="Pressure washer cleaning paving, half clean and half dirty" loading="lazy">
+        <div class="cap"><strong>Pressure washing</strong><span>Paving, patios and driveways like new</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Contact ---------- -->
+<section id="contact">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Contact <span class="highlight">Me</span></h2>
+    </div>
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <p><b>Email:</b> <a href="mailto:kartiksharma292002@gmail.com">kartiksharma292002@gmail.com</a></p>
+      <p><b>Instagram:</b> <a href="https://www.instagram.com/ks.services.nsw" target="_blank" rel="noopener">ks.services.nsw</a></p>
+      <p><b>Location:</b> Griffith &amp; Surrounding Areas</p>
+      <h3 style="margin-top:24px">Contact for Quote.</h3>
+      <a href="mailto:kartiksharma292002@gmail.com" class="btn">Send Email</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ---------- Footer ---------- -->
+<footer>
+  <p>© 2026 Kartik Sharma. All Rights Reserved.</p>
+  <p>KS Services, Griffith NSW</p>
+</footer>
+
+<!-- ---------- Image preview (opens when a gallery photo is clicked) ---------- -->
+<div id="imagePreview" class="image-preview" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button id="closePreview" type="button" aria-label="Close preview">&times;</button>
+  <img id="previewImage" src="" alt="">
+  <p id="previewCaption"></p>
+</div>
+
+<!-- ---------- Back to top button ---------- -->
+<button id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+<!-- ==================== SCRIPT ==================== -->
+<script>
+// Before / after sliders
+document.querySelectorAll('.slider').forEach(function (s) {
+  var input = s.querySelector('input');
+  var set = function () { s.style.setProperty('--pos', input.value + '%'); };
+  input.addEventListener('input', set);
+  set();
+});
+
+// Image preview
+var preview = document.getElementById('imagePreview');
+var previewImg = document.getElementById('previewImage');
+var previewCap = document.getElementById('previewCaption');
+document.querySelectorAll('.work').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var img = btn.querySelector('img');
+    previewImg.src = img.src;
+    previewImg.alt = img.alt;
+    previewCap.textContent = btn.dataset.title.replace(/&amp;/g, '&');
+    preview.classList.add('open');
+    document.getElementById('closePreview').focus();
+  });
+});
+function closePreview() { preview.classList.remove('open'); }
+document.getElementById('closePreview').addEventListener('click', closePreview);
+preview.addEventListener('click', function (e) { if (e.target === preview) closePreview(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePreview(); });
+
+// Back to top
+var topBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', function () {
+  topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+</script>
+
+</body>
+</html>
